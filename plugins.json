@@ -1,0 +1,510 @@
+[
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/AltaDefinizione.cs3",
+        "status": 1,
+        "version": 29,
+        "name": "AltaDefinizione",
+        "internalName": "AltaDefinizione",
+        "authors": [
+            "doGior",
+            "DieGon"
+        ],
+        "description": "Film e SerieTV da Altadefinizione",
+        "fileSize": 27133,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Documentary"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/AltaDefinizione/altadefinizione_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-57a995bd1d1a699626931b19c2d5e4c73ed6ab03ed55fb7549b5cd0d2b23aaf3"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/AnimeSaturn.cs3",
+        "status": 1,
+        "version": 6,
+        "name": "AnimeSaturn",
+        "internalName": "AnimeSaturn",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Anime da AnimeSaturn",
+        "fileSize": 31157,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "AnimeMovie",
+            "Anime",
+            "OVA"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/AnimeSaturn/animesaturn_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-5631295dbec25dd1f6c5977a1dae5836e412a6f5d970bbf9620c18776f3af8da"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/AnimeUnion.cs3",
+        "status": 1,
+        "version": 4,
+        "name": "AnimeUnion",
+        "internalName": "AnimeUnion",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Anime da AnimeUnion",
+        "fileSize": 38205,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Anime",
+            "AnimeMovie",
+            "OVA"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/AnimeUnion/animeunion_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-3eef89f0f8471b320b314fbd55f3b4154913f3787627d0536cec1425a553062e"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/AnimeUnity.cs3",
+        "status": 1,
+        "version": 23,
+        "name": "AnimeUnity",
+        "internalName": "AnimeUnity",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Anime da AnimeUnity",
+        "fileSize": 50148,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "AnimeMovie",
+            "Anime",
+            "OVA"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/AnimeUnity/animeunity_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-e2dc90d20530972893e85772d9b5d93a220cfee90ab558d92147357710b5536c"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/AnimeWorld.cs3",
+        "status": 1,
+        "version": 22,
+        "name": "AnimeWorld",
+        "internalName": "AnimeWorld",
+        "authors": [
+            "doGior",
+            "DieGon"
+        ],
+        "description": "Anime da AnimeWorld",
+        "fileSize": 45995,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "AnimeMovie",
+            "Anime",
+            "OVA"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/AnimeWorld/animeworld_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-846042eaf44c895767c01f56d872a34ce4a3bbcac474fa1374fd8b865fa9abff"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/Arte.cs3",
+        "status": 1,
+        "version": 7,
+        "name": "Arte",
+        "internalName": "Arte",
+        "authors": [
+            "doGior, DieGon"
+        ],
+        "description": "Concerti, documentari, ecc.. in arte.tv",
+        "fileSize": 38910,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "en",
+        "tvTypes": [
+            "Documentary"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/Arte/arte_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-53ec55bfb59dd0d254352c5c204dc35987aef4f32474879fa3eaa4e16e80e8fc"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/AutoExtensions.cs3",
+        "status": 1,
+        "version": 4,
+        "name": "AutoExtensions",
+        "internalName": "AutoExtensions",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Plugin that revives some of the extension settings removed from CloudStream",
+        "fileSize": 29058,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "tvTypes": [
+            "Others"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/AutoExtensions/AutoExtensions_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-940d9c8492af391da317d847d0afdc1fcab331d7681c2180b372635547c5869c"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/CalcioStreaming.cs3",
+        "status": 1,
+        "version": 24,
+        "name": "CalcioStreaming",
+        "internalName": "CalcioStreaming",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Live streams da CalcioStreaming",
+        "fileSize": 35453,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Live"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/CalcioStreaming/calcio_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-f781be423536cfcc04e9a6fab80875a08805de70bb87c3bddbfc22a8b615ce93"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/CB01.cs3",
+        "status": 1,
+        "version": 29,
+        "name": "CB01",
+        "internalName": "CB01",
+        "authors": [
+            "doGior",
+            "Bbshak",
+            "DieGon"
+        ],
+        "description": "Film e SerieTV da CB01",
+        "fileSize": 44476,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Cartoon"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/CB01/cb01_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-ef648c7b62612100ddbca1c0c32f6287b7e10a107ce6b3dba1a42e57f9bba782"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/GuardaPlay.cs3",
+        "status": 1,
+        "version": 4,
+        "name": "GuardaPlay",
+        "internalName": "GuardaPlay",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Film e Serie TV in Streaming da GuardaPlay",
+        "fileSize": 66968,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Cartoon",
+            "Documentary"
+        ],
+        "iconUrl": "https://guardaplay.autos/wp-content/uploads/2021/05/cropped-Guarda-Flix-192x192.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-9423d570b6ca6faa42942e2cd705344df06f739a4973d5b0ad8f5c87584251da"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/GuardaSerie.cs3",
+        "status": 1,
+        "version": 9,
+        "name": "GuardaSerie",
+        "internalName": "GuardaSerie",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "SerieTV da GuardaSerie",
+        "fileSize": 25363,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "TvSeries",
+            "Cartoon"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/GuardaSerie/GuardaSerie_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-68f42043607f34899717aa7db5990d2970e5b50d4ea0d1be7691c31ad5b4bc65"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/Huhu.cs3",
+        "status": 1,
+        "version": 9,
+        "name": "Huhu",
+        "internalName": "Huhu",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Canali TV da Huhu",
+        "fileSize": 35760,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "tvTypes": [
+            "Live"
+        ],
+        "iconUrl": "https://huhu.to/favicon.ico",
+        "apiVersion": 1,
+        "fileHash": "sha256-fde8da06525b06e2833e861b17b6b8b5aa2663780df3feba0989d21b9568064a"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/La7Play.cs3",
+        "status": 1,
+        "version": 3,
+        "name": "La7Play",
+        "internalName": "La7Play",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Film gratuiti da La7 Play",
+        "fileSize": 24603,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Movie"
+        ],
+        "iconUrl": "https://www.la7play.it/icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-d9b0da697fd7cf57bc54e0339498b3c435c4fa98b632a88495a3a2068c6d40aa"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/Nuvio.cs3",
+        "status": 1,
+        "version": 3,
+        "name": "Nuvio",
+        "internalName": "Nuvio",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Usa gli scraper dei repository Nuvio (JavaScript) dentro CloudStream",
+        "fileSize": 126468,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "TvSeries",
+            "Movie"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/Nuvio/nuvio_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-1d3f6e52d6cd64dd474461394249203e2318e4e5fdc76020f575815d59c2a3aa"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/OnlineSerieTV.cs3",
+        "status": 1,
+        "version": 7,
+        "name": "OnlineSerieTV",
+        "internalName": "OnlineSerieTV",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Film e SerieTV da OnlineSerieTV",
+        "fileSize": 47046,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Cartoon",
+            "Anime",
+            "Documentary"
+        ],
+        "iconUrl": "https://onlineserietv.mom/wp-content/uploads/2023/01/cropped-tv-1.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-1c34e77cadc5cf53d87d38a33d119dcdf80753ee52bf510b5df5a9a15ef5ea70"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/PlexWatch.cs3",
+        "status": 1,
+        "version": 3,
+        "name": "PlexWatch",
+        "internalName": "PlexWatch",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Film e serie TV gratuiti di PlexWatch",
+        "fileSize": 27401,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "iconUrl": "https://watch.plex.tv/favicon.ico",
+        "apiVersion": 1,
+        "fileHash": "sha256-3847169a4d710d1d117319504a1e6770d58e23cd687cf35b914a2f34deab2dad"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/SectionOrganizer.cs3",
+        "status": 1,
+        "version": 6,
+        "name": "SectionOrganizer",
+        "internalName": "SectionOrganizer",
+        "authors": [
+            "RowdyRushya, Phisher98, DieGon"
+        ],
+        "description": "Organizza homepage tra vari plugin",
+        "fileSize": 57679,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "tvTypes": [
+            "All"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/SectionOrganizer/SectionOrganizer_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-15573fdb7420bd41bfda55ef84ecf0fc2e8890fc14962a6b3c12b3f15409ab86"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/SleepGuard.cs3",
+        "status": 1,
+        "version": 4,
+        "name": "SleepGuard",
+        "internalName": "SleepGuard",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Detects inactivity during playback (no touch, no input) and pauses to ask if you're still watching",
+        "fileSize": 33727,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "tvTypes": [
+            "Others"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/SleepGuard/SleepGuard_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-ecf16f20f1e1792ca80745e8198c94dd8952e47340688b35646f1e4d045e9281"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/StreamingCommunity.cs3",
+        "status": 1,
+        "version": 61,
+        "name": "StreamingCommunity",
+        "internalName": "StreamingCommunity",
+        "authors": [
+            "Nanduuu03",
+            "DieGon"
+        ],
+        "description": "Film e SerieTV da StreamingCommunity",
+        "fileSize": 77388,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "TvSeries",
+            "Movie",
+            "Documentary",
+            "Cartoon"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/StreamingCommunity/streamingunity_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-4a8bcd7524a155bf94fce28f321779274e1ba264edd6651fa6938fa1cdbd3378"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/Stremio.cs3",
+        "status": 1,
+        "version": 17,
+        "name": "Stremio",
+        "internalName": "Stremio",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Addons di Stremio su Cloudstream",
+        "fileSize": 110277,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "TvSeries",
+            "Movie"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/Stremio/stremio_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-c315c382919be5b389b5e789a55b285baab9de0633cfc288bd4607ba6fec207c"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/Torrentio.cs3",
+        "status": 1,
+        "version": 11,
+        "name": "Torrentio",
+        "internalName": "Torrentio",
+        "authors": [
+            "doGior",
+            "DieGon"
+        ],
+        "description": "Torrent da Torrentio",
+        "fileSize": 63811,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "language": "it",
+        "tvTypes": [
+            "Movie",
+            "TvSeries",
+            "Torrent",
+            "Documentary"
+        ],
+        "iconUrl": "https://torrentio.strem.fun/images/logo_v1.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-8c4c93d2ca13b1f6c70d28ed343a92b7adb1075a4832827ffa60535bfcd9166e"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/TV.cs3",
+        "status": 1,
+        "version": 7,
+        "name": "TV",
+        "internalName": "TV",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "TV live da TV github repository",
+        "fileSize": 32806,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "tvTypes": [
+            "Live"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/doGior/doGiorsHadEnough/refs/heads/master/TV/television.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-81ab763ebf6f811e2ef13186edf021d6b9f58c145ac519dcc6e32297ee0fe64b"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/WatchParty.cs3",
+        "status": 1,
+        "version": 7,
+        "name": "WatchParty",
+        "internalName": "WatchParty",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Watch movies and TV series together in real-time with live chat (Up to 5 users).",
+        "fileSize": 133634,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "tvTypes": [
+            "Others"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/WatchParty/WatchParty_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-9ee68b5259c0581225c6e39b14e130f8fecb0f2f05a0d198d8e07f355315f744"
+    },
+    {
+        "url": "https://raw.githubusercontent.com/MadeinTaly/ItaliaInStreaming/builds/Wrapped.cs3",
+        "status": 1,
+        "version": 3,
+        "name": "Wrapped",
+        "internalName": "Wrapped",
+        "authors": [
+            "DieGon"
+        ],
+        "description": "Generate your CloudStream Wrapped: track total time, movies/series, your Nerd Rank, and get a shareable summary.",
+        "fileSize": 625917,
+        "repositoryUrl": "https://github.com/MadeinTaly/ItaliaInStreaming",
+        "tvTypes": [
+            "Others"
+        ],
+        "iconUrl": "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/Wrapped/Wrapped_icon.png",
+        "apiVersion": 1,
+        "fileHash": "sha256-ce31b53db583efc4b3029089dc43df04192dcb01239e01c0eab506d3e967dbe1"
+    }
+]
