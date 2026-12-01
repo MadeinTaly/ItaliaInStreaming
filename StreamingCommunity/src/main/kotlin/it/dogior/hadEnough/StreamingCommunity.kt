@@ -48,8 +48,8 @@ class StreamingCommunity(
     override var lang: String = "it",
     private val showLogo: Boolean = true
 ) : MainAPI() {
-    private val siteRootUrl = "https://streamingcommunityz.build/"
-    private val cdnHost = "cdn.streamingcommunityz.build"
+    private var siteRootUrl = "https://streamingunity.day/"
+    private var cdnHost = "cdn.streamingunity.day"
     private val setupLock = Mutex()
     private var inertiaVersion = ""
     private var decodedXsrfToken = ""
@@ -184,6 +184,14 @@ class StreamingCommunity(
     private suspend fun setupHeaders() {
         val response = app.get("$mainUrl/archive", interceptor = Cloudflare)
         blockedCheck(response.url, response.text)
+        // il sito cambia dominio spesso e ridirige: seguiamo il nuovo host
+        val host = response.url.toHttpUrl().host
+        if (host != siteRootUrl.toHttpUrl().host) {
+            Log.d(TAG, "Dominio cambiato: $siteRootUrl -> $host")
+            siteRootUrl = "https://$host/"
+            cdnHost = "cdn.$host"
+            mainUrl = siteRootUrl + lang
+        }
         val cookieJar = linkedMapOf<String, String>()
         response.cookies.forEach { cookieJar[it.key] = it.value }
 

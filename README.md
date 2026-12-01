@@ -33,10 +33,10 @@ Spiegazione dettagliata di Stremio (configurazione addons).
 
 [Apri Guida →](https://github.com/DieGon7771/ItaliaInStreaming/blob/master/guide/README_Stremio.md)
 
-**SyncStream – Guida** 
-Spiegazione dettagliata di Cross Device Sync (sincronizzazione dispositivi).
+**Nuvio – Guida**
+Spiegazione dettagliata di Nuvio (configurazione plugins).
 
-[Apri Guida →](https://github.com/DieGon7771/ItaliaInStreaming/blob/master/guide/README_SyncStream.md)
+[Apri Guida →](https://github.com/DieGon7771/ItaliaInStreaming/blob/master/guide/README_Nuvio.md)
 
 **SectionOrganizer – Guida** 
 Spiegazione dettagliata della homepage personalizzata (configurazione home).
@@ -53,7 +53,6 @@ Spiegazione dettagliata di come usare WatchParty.
 
 • **Stremio (StremioX)** e **SectionOrganizer (Ultima)** sono stati forkati da: [PhisherRepo](https://github.com/phisher98/cloudstream-extensions-phisher)
 
-• **SyncStream (Syncprovider)** è stato forkato da: [CloudstreamVietnamese](https://gitlab.com/tearrs/cloudstream-vietnamese)
 
 
 ## 📄 Licenza
