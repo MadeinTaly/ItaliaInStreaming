@@ -32,6 +32,7 @@ import com.lagradost.cloudstream3.utils.AppUtils.parseJson
 import com.lagradost.cloudstream3.utils.AppUtils.toJson
 import com.lagradost.cloudstream3.utils.AppUtils.tryParseJson
 import com.lagradost.cloudstream3.utils.ExtractorLink
+import com.lagradost.nicehttp.NiceResponse
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.RequestBody.Companion.toRequestBody
 import org.json.JSONObject
@@ -69,6 +70,16 @@ class StreamingCommunity(
     companion object {
         var name = "StreamingCommunity"
         val TAG = "SCommunity"
+        // Fonti del dominio attuale: all'avvio si prova prima quella aggiornata più di recente
+        private val DOMAIN_SOURCES = listOf(
+            "Stream4me/addon" to "master/channels.json",
+            "N3rdmade/TBCPL" to "main/public/Region-Links/links.ITALY.json",
+            "usandissm/PrippiStream" to "main/channels.json",
+            "DieGon7771/ItaliaInStreaming" to "master/StreamingCommunity/src/main/kotlin/it/dogior/hadEnough/StreamingCommunity.kt",
+            "doGior/doGiorsHadEnough" to "master/StreamingCommunity/src/main/kotlin/it/dogior/hadEnough/StreamingCommunity.kt",
+        )
+        private val HOST_REGEX = Regex("""https://(streaming(?:community|unity)[\w-]*\.[a-z]+)""")
+        private val DATE_REGEX = Regex(""""date"\s*:\s*"([^"]+)"""")
         const val BLOCKED_MESSAGE =
             "Cloudflare blocca questo IP (VPN?). Cambia server VPN o escludi CloudStream dalla VPN"
     }
@@ -176,22 +187,52 @@ class StreamingCommunity(
         }
     }
 
+    private fun useHost(host: String) {
+        Log.d(TAG, "Dominio: $siteRootUrl -> $host")
+        siteRootUrl = "https://$host/"
+        cdnHost = "cdn.$host"
+        mainUrl = siteRootUrl + lang
+    }
+
+    private suspend fun candidateHosts(): List<String> {
+        val found = DOMAIN_SOURCES.amap { (repo, branchPath) ->
+            runCatching {
+                val raw = app.get("https://raw.githubusercontent.com/$repo/$branchPath", timeout = 5).text
+                val host = HOST_REGEX.find(raw)!!.groupValues[1]
+                val path = branchPath.substringAfter('/')
+                // senza data (es. rate limit API GitHub) la fonte finisce in coda
+                val date = runCatching {
+                    DATE_REGEX.find(app.get("https://api.github.com/repos/$repo/commits?path=$path&per_page=1", timeout = 5).text)
+                        ?.groupValues?.get(1)
+                }.getOrNull() ?: ""
+                date to host
+            }.onFailure { Log.w(TAG, "Fonte domini $repo: ${it.message}") }.getOrNull()
+        }.filterNotNull()
+        // date ISO-8601: l'ordine alfabetico è quello cronologico
+        return (found.sortedByDescending { it.first }.map { it.second } + siteRootUrl.toHttpUrl().host)
+            .distinct().also { Log.d(TAG, "Domini candidati: $it") }
+    }
+
     private suspend fun ensureHeaders() {
         if (inertiaVersion.isNotEmpty()) return
         setupLock.withLock { if (inertiaVersion.isEmpty()) setupHeaders() }
     }
 
     private suspend fun setupHeaders() {
-        val response = app.get("$mainUrl/archive", interceptor = Cloudflare)
+        var response: NiceResponse? = null
+        var lastError: Throwable? = null
+        for (host in candidateHosts()) {
+            useHost(host)
+            val r = runCatching { app.get("$mainUrl/archive", interceptor = Cloudflare, timeout = 15) }
+                .onFailure { lastError = it }.getOrNull() ?: continue
+            response = r
+            if (r.isSuccessful && "data-page" in r.text) break
+        }
+        response ?: throw lastError ?: ErrorLoadingException("Nessun dominio raggiungibile")
         blockedCheck(response.url, response.text)
         // il sito cambia dominio spesso e ridirige: seguiamo il nuovo host
         val host = response.url.toHttpUrl().host
-        if (host != siteRootUrl.toHttpUrl().host) {
-            Log.d(TAG, "Dominio cambiato: $siteRootUrl -> $host")
-            siteRootUrl = "https://$host/"
-            cdnHost = "cdn.$host"
-            mainUrl = siteRootUrl + lang
-        }
+        if (host != siteRootUrl.toHttpUrl().host) useHost(host)
         val cookieJar = linkedMapOf<String, String>()
         response.cookies.forEach { cookieJar[it.key] = it.value }
 
