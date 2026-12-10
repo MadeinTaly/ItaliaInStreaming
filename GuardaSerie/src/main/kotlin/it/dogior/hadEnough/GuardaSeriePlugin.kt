@@ -8,6 +8,7 @@ import it.dogior.hadEnough.VixSrcExtractor
 @CloudstreamPlugin
 class GuardaSeriePlugin : Plugin() {
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         registerMainAPI(GuardaSerie())
         registerExtractorAPI(VixSrcExtractor())
     }

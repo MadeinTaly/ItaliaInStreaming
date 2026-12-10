@@ -23,6 +23,7 @@ class WatchPartyPlugin : Plugin() {
     private lateinit var overlay: WatchPartyOverlay
 
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         // Nuvio Enhanced rifiuta i plugin che non registrano almeno un
         // MainAPI (vedi WatchPartyNuvioProvider). Su CloudStream vero non
         // serve e non lo registriamo, per non sporcare la lista fonti.

@@ -8,6 +8,7 @@ import android.content.Context
 class CalcioStreamingPlugin: Plugin() {
 
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         // All providers should be added in this manner
         registerMainAPI(CalcioStreaming())
     }

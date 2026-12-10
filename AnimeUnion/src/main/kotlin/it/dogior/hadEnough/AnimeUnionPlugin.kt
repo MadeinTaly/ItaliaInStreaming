@@ -14,6 +14,7 @@ class AnimeUnionPlugin : Plugin() {
     }
 
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         val sharedPref = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         // attivo di default
         val showTags = sharedPref.getBoolean(KEY_LANG_TAGS, true)

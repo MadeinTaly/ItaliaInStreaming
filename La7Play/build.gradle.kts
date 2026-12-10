@@ -1,4 +1,4 @@
-version = 1
+version = 2
 
 cloudstream {
     description = "Film gratuiti da La7 Play"

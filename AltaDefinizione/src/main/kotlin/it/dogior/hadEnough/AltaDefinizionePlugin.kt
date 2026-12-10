@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 @CloudstreamPlugin
 class AltaDefinizionePlugin : Plugin() {
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         val sharedPref = context.getSharedPreferences("altadefinizione_prefs", Context.MODE_PRIVATE)
         val version = sharedPref.getString("site_version", "v1") ?: "v1"
         

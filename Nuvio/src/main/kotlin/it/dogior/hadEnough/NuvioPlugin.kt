@@ -7,6 +7,7 @@ import com.lagradost.cloudstream3.plugins.Plugin
 @CloudstreamPlugin
 class NuvioPlugin : Plugin() {
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         val manager = NuvioRepoManager(context)
         registerMainAPI(NuvioProvider(manager))
 

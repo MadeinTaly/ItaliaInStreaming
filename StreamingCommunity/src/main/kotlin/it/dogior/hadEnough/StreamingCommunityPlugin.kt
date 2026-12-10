@@ -11,6 +11,7 @@ class StreamingCommunityPlugin : Plugin() {
     private val sharedPref = activity?.getSharedPreferences("StreamingCommunity", Context.MODE_PRIVATE)
     
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         val lang = sharedPref?.getString("lang", "it") ?: "it"
         val showLogo = sharedPref?.getBoolean("show_logo", false) ?: false  
         

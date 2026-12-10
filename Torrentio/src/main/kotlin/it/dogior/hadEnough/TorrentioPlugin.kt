@@ -9,6 +9,7 @@ import it.dogior.hadEnough.settings.SettingsFragment
 @CloudstreamPlugin
 class TorrentioPlugin: Plugin() {
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         val sharedPref = context.getSharedPreferences("Torrentio", Context.MODE_PRIVATE)
         registerMainAPI(Torrentio(sharedPref))
 

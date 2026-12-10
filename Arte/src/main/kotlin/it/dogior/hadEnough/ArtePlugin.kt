@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 @CloudstreamPlugin
 class ArtePlugin: Plugin() {
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         val sharedPref = context.getSharedPreferences("Arte", Context.MODE_PRIVATE)
 
         val language = sharedPref.getString("language", "Italian \uD83C\uDDEE\uD83C\uDDF9") ?: "Italian \uD83C\uDDEE\uD83C\uDDF9"

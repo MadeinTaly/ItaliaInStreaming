@@ -6,7 +6,7 @@ dependencies {
     compileOnly("androidx.core:core-ktx:1.13.1")
 }
 
-version = 1
+version = 2
 
 android {
     buildFeatures {

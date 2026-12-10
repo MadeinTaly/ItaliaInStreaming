@@ -11,6 +11,7 @@ class AnimeWorldPlugin : Plugin() {
     val sharedPref = activity?.getSharedPreferences("AnimeWorldIT", Context.MODE_PRIVATE)
 
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         val isSplit = sharedPref?.getBoolean("isSplit", false) ?: false
         val dubEnabled = sharedPref?.getBoolean("dubEnabled", false) ?: false
         val subEnabled = sharedPref?.getBoolean("subEnabled", false) ?: false

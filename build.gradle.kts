@@ -51,6 +51,7 @@ subprojects {
 
     android {
         namespace = "it.dogior.hadEnough"
+        sourceSets.getByName("main").java.srcDir(rootProject.file("common"))
 
         compileSdk = 35
 

@@ -15,6 +15,7 @@ private const val TAG = "CloudStreamWrapped"
 class WrappedPlugin : Plugin() {
 
     override fun load(context: Context) {
+        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         this.openSettings = { openWrappedSheet() }
     }
 
