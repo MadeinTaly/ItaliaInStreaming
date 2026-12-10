@@ -15,7 +15,6 @@ private const val TAG = "SleepGuard"
 class SleepGuardPlugin : Plugin() {
 
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         this.openSettings = { openSettingsSheet() }
         SleepGuardWatcher.start(this)
     }

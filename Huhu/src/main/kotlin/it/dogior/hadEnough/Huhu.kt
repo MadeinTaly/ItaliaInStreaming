@@ -82,6 +82,7 @@ class Huhu(domain: String, private val countries: Map<String, Boolean>, language
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         if (channels.isEmpty()) {
             channels = getChannels()
         }
@@ -98,6 +99,7 @@ class Huhu(domain: String, private val countries: Map<String, Boolean>, language
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         if (channels.isEmpty()) {
             channels = getChannels()
         }
@@ -109,6 +111,7 @@ class Huhu(domain: String, private val countries: Map<String, Boolean>, language
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val channel = parseJson<Channel>(url)
 
         val resolveBody = mapOf("url" to channel.url)
@@ -132,6 +135,7 @@ class Huhu(domain: String, private val countries: Map<String, Boolean>, language
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val streamUrl = try {
             val channel = parseJson<Channel>(data)
             val resolveBody = mapOf("url" to channel.url)

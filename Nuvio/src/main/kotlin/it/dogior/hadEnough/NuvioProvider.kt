@@ -73,6 +73,7 @@ class NuvioProvider(private val manager: NuvioRepoManager) : MainAPI() {
     // ── catalogue ──
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val adultQuery =
             if (settingsForProvider.enableAdult) "" else "&without_keywords=190370|13059|226161|195669"
         val type = if (request.data.contains("/movie")) "movie" else "tv"
@@ -89,6 +90,7 @@ class NuvioProvider(private val manager: NuvioRepoManager) : MainAPI() {
         searchTmdb(query, page)
 
     private suspend fun searchTmdb(query: String, page: Int): SearchResponseList? {
+        it.dogior.hadEnough.GeoBlock.check()
         val q = URLEncoder.encode(query, "UTF-8")
         return app.get(
             "$TMDB_API/search/multi?api_key=$API_KEY&language=it&query=$q&page=$page" +
@@ -100,6 +102,7 @@ class NuvioProvider(private val manager: NuvioRepoManager) : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val data = parseJson<TmdbData>(url)
         val isMovie = data.type == "movie"
         val kind = if (isMovie) "movie" else "tv"
@@ -201,6 +204,7 @@ class NuvioProvider(private val manager: NuvioRepoManager) : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val load = parseJson<NuvioLoadData>(data)
         val tmdbId = load.tmdbId ?: return false
         val mediaType = load.mediaType ?: return false

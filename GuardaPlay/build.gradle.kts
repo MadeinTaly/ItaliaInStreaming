@@ -1,4 +1,4 @@
-version = 3
+version = 4
 
 cloudstream {
     description = "Film e Serie TV in Streaming da GuardaPlay"

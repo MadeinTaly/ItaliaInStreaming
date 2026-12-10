@@ -39,6 +39,7 @@ class Arte(language: String) : MainAPI() {
     override var lang = language
     override val hasMainPage = true
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val headers =
             mapOf("Authorization" to "Bearer YTEwZWE3M2UxMTVmYmRjZmE0YTdmNjA4ZTI2NDczZDU3YjdjYmVmMmRmNGFjOTM3M2RhNTM5ZjIxYmI3NTc1Zg")
         val response = app.get("https://api.arte.tv/api/emac/v4/$lang/tv/pages/HOME", headers = headers)
@@ -57,6 +58,7 @@ class Arte(language: String) : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = "https://www.arte.tv/api/rproxy/emac/v4/$lang/web/pages/SEARCH/?page=1&query=$query"
         val response = app.get(url).body.string()
         val data = parseJson<SearchApiResponse>(response)
@@ -68,6 +70,7 @@ class Arte(language: String) : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val type = if (url.substringAfter("/videos/").startsWith("RC"))
             TvType.TvSeries else TvType.Movie
         val respoonse = app.get(url)
@@ -161,6 +164,7 @@ class Arte(language: String) : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         Log.d("ARTE", data)
         if (data.isEmpty()) return false
         callback(

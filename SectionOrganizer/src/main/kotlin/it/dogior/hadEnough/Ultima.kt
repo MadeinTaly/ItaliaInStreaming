@@ -70,6 +70,7 @@ class Ultima(val plugin: UltimaPlugin) : MainAPI() {
     override val mainPage = loadSections()
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         if (request.name == "Nessuna sezione selezionata" || request.data.isEmpty()) {
             throw ErrorLoadingException("Seleziona le sezioni dalle impostazioni dell'estensione per visualizzarle qui.")
         }
@@ -94,6 +95,7 @@ class Ultima(val plugin: UltimaPlugin) : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse>? {
+        it.dogior.hadEnough.GeoBlock.check()
         val enabledSections = mainPage
             .filter { it.name != "Nessuna sezione selezionata" }
             .mapNotNull {
@@ -135,6 +137,7 @@ class Ultima(val plugin: UltimaPlugin) : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val enabledPlugins = mainPage
             .filter { it.name != "Nessuna sezione selezionata" }
             .mapNotNull {

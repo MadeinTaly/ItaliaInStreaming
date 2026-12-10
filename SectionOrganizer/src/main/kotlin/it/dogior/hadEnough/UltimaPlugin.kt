@@ -13,7 +13,7 @@ class UltimaPlugin : Plugin() {
     var activity: AppCompatActivity? = null
     
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
+        it.dogior.hadEnough.GeoBlock.watch(context)
         activity = context as AppCompatActivity
         registerMainAPI(Ultima(this))
         

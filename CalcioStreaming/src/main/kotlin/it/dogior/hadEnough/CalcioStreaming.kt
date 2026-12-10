@@ -105,6 +105,7 @@ class CalcioStreaming : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val events = getEvents()
         if (events.isEmpty()) throw ErrorLoadingException("Nessun evento disponibile")
 
@@ -125,6 +126,7 @@ class CalcioStreaming : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val q = query.trim().lowercase(Locale.ROOT)
         if (q.isEmpty()) return emptyList()
 
@@ -135,6 +137,7 @@ class CalcioStreaming : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val event = findEvent(url) ?: throw ErrorLoadingException("Evento non disponibile")
 
         val timeStr = event.clockTime() ?: "??:??"
@@ -341,6 +344,7 @@ class CalcioStreaming : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val event = findEvent(data) ?: return false
 
         val links = event.streams.amap { resolveStream(it) }.flatten()

@@ -28,7 +28,7 @@ dependencies {
 }
 
 
-version = 6
+version = 7
 
 android {
     defaultConfig {

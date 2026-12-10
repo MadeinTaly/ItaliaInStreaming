@@ -94,12 +94,14 @@ class SectionProvider(
     // ── CATALOG MODE (catalogUrl != null) ──
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val catUrl = catalogUrl
         if (catUrl != null) return getCatalogMainPage(catUrl, page, request)
         return getTmdbMainPage(page, request)
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val catUrl = catalogUrl
         if (catUrl != null) {
             try {
@@ -118,6 +120,7 @@ class SectionProvider(
     }
 
     override suspend fun search(query: String, page: Int): SearchResponseList? {
+        it.dogior.hadEnough.GeoBlock.check()
         if (catalogUrl != null) {
             if (page == 1) return search(query).toNewSearchResponseList()
             return null
@@ -126,6 +129,7 @@ class SectionProvider(
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val catUrl = catalogUrl
         if (catUrl != null) {
             try {
@@ -155,6 +159,7 @@ class SectionProvider(
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val loadData = parseJson<LoadData>(data)
 
         // parallel: catalog stream + each configured stream addon + subs

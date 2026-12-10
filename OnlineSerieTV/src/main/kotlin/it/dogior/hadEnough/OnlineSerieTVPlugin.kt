@@ -8,7 +8,7 @@ import java.io.File
 @CloudstreamPlugin
 class OnlineSerieTVPlugin: Plugin() {
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
+        it.dogior.hadEnough.GeoBlock.watch(context)
         OnlineSerieTVCache.setDiskDirectory(
             File(context.cacheDir, "onlineserietv_cache")
         )

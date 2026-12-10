@@ -125,6 +125,7 @@ class PlexWatch : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val start = (page - 1) * pageSize
         val url = "$api/library/sections/movies/all?genre=${enc(request.data)}&type=99" +
                 "&sort=${enc("ratingCount:desc")}&availabilityType=free&includePricing=1" +
@@ -143,6 +144,7 @@ class PlexWatch : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val q = enc(query)
         val urls = listOf(
             "https://discover.provider.plex.tv/library/search?query=$q&limit=30" +
@@ -164,6 +166,7 @@ class PlexWatch : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val (kind, key) = url.split("|").let { it[0] to it.getOrElse(1) { "" } }
         if (key.isBlank()) return null
         val meta = items(getJson("$api/library/metadata/$key")).firstOrNull() ?: return null
@@ -228,6 +231,7 @@ class PlexWatch : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val key = data.substringAfter("|")
         val t = token()
         val meta = items(getJson("$api/library/metadata/$key")).firstOrNull()

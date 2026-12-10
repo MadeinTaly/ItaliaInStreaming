@@ -7,7 +7,7 @@ import com.lagradost.cloudstream3.plugins.Plugin
 @CloudstreamPlugin
 class PlexWatchPlugin : Plugin() {
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
+        it.dogior.hadEnough.GeoBlock.watch(context)
         registerMainAPI(PlexWatch())
     }
 }

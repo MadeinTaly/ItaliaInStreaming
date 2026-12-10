@@ -69,6 +69,7 @@ class CB01 : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = if (page > 1) "${request.data}/page/$page/" else request.data
         val response = app.get(url)
 
@@ -117,6 +118,7 @@ class CB01 : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val searchLinks = listOf("$mainUrl/?s=$query", "$mainUrl/serietv/?s=$query")
         val results = searchLinks.amap { link ->
             val response = app.get(link)
@@ -157,6 +159,7 @@ class CB01 : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val document = app.get(url).document
         val mainContainer = document.selectFirst(".sequex-main-container")
         if (mainContainer == null){
@@ -402,6 +405,7 @@ class CB01 : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         if (data == "null") return false
         
         var links = parseJson<List<String>>(data)

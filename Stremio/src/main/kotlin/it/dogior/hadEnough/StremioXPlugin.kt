@@ -25,7 +25,7 @@ class StremioXPlugin : Plugin() {
     }
 
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
+        it.dogior.hadEnough.GeoBlock.watch(context)
         migrateOldFormat(context)
         // Load localized labels into SectionProvider
         SectionProvider.labelTrending = str("tmdb_trending", "Trending")

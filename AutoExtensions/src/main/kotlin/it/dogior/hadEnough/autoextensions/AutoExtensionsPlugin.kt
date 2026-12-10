@@ -17,7 +17,6 @@ class AutoExtensionsPlugin : Plugin() {
     private var settingsFragment: AutoExtensionsSettingsFragment? = null
 
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
         this.openSettings = { openSettingsSheet() }
         AutoExtensionsWorker.scheduleInitialCheck(this)
     }

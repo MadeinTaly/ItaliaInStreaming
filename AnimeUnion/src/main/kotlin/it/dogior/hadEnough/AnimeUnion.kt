@@ -120,6 +120,7 @@ class AnimeUnion(
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val list = try {
             val doc = homeDoc()
             val section = doc.select("section").firstOrNull {
@@ -137,6 +138,7 @@ class AnimeUnion(
         .replace(Regex("\\s+"), " ").trim()
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val words = norm(query).split(" ").filter { it.isNotBlank() }
         if (words.isEmpty()) return emptyList()
         val q = URLEncoder.encode(query, "UTF-8")
@@ -165,6 +167,7 @@ class AnimeUnion(
         Regex("\\b$key:(\\d+)").find(seg)?.groupValues?.get(1)?.toIntOrNull()
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val pageUrl = url.substringBefore("?")
         val html = fetch(pageUrl, referer = "$mainUrl/").text
         val doc = Jsoup.parse(html, mainUrl)
@@ -283,6 +286,7 @@ class AnimeUnion(
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val pageUrl = data.substringBefore("?")
         val wantedLang = data.substringAfter("lang=", "").substringBefore("&")
         val html = fetch(pageUrl, referer = "$mainUrl/").text

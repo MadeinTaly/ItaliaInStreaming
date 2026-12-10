@@ -1,26 +1,52 @@
 package it.dogior.hadEnough
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import com.lagradost.cloudstream3.ErrorLoadingException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
-import kotlin.concurrent.thread
 
-/** I plugin non si caricano se l'IP pubblico è italiano, o se il paese non si riesce a determinare. */
+/** Blocca home, ricerca, schede e link se l'IP pubblico è italiano o se il paese non si riesce a determinare. */
 object GeoBlock {
-    // proprietà di sistema: unico stato condiviso tra plugin, che hanno classloader separati
-    private const val KEY = "italiainstreaming.geoblock"
-    private const val TTL_MS = 10 * 60_000L
+    // tetto di sicurezza: cambiare server dentro la stessa VPN non sempre risulta come cambio di rete
+    private const val TTL_MS = 3 * 60_000L
 
-    // shortcut: controllo solo al caricamento del plugin, se la VPN cade dopo l'avvio non se ne accorge
-    fun blocked(): Boolean {
-        System.getProperty(KEY)?.split('|')?.let { (time, value) ->
-            if (System.currentTimeMillis() - time.toLong() < TTL_MS) return value == "1"
+    @Volatile private var checkedAt = 0L
+    @Volatile private var resetAt = 0L
+    @Volatile private var italian = true
+    @Volatile private var watching = false
+
+    /** Invalida il risultato a ogni cambio di rete: VPN accesa/spenta, Wi-Fi/dati. */
+    fun watch(context: Context) {
+        if (watching) return
+        watching = true
+        runCatching {
+            val cm = context.applicationContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+            // senza NOT_VPN la richiesta include anche le reti VPN
+            val request = NetworkRequest.Builder()
+                .removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+                .build()
+            cm.registerNetworkCallback(request, object : ConnectivityManager.NetworkCallback() {
+                override fun onAvailable(network: Network) { resetAt = System.currentTimeMillis() }
+                override fun onLost(network: Network) { resetAt = System.currentTimeMillis() }
+            })
+        }.onFailure { watching = false }
+    }
+
+    suspend fun check() {
+        val now = System.currentTimeMillis()
+        if (checkedAt <= resetAt || now - checkedAt > TTL_MS) {
+            val country = withContext(Dispatchers.IO) { lookup() }
+                ?: throw ErrorLoadingException("Impossibile verificare il paese dell'IP, riprova")
+            italian = country == "IT"
+            checkedAt = now
         }
-        var country: String? = null
-        // load() può girare sul main thread, dove Android vieta la rete
-        thread { country = lookup() }.join(10_000)
-        val blocked = country == null || country == "IT"
-        if (country != null) System.setProperty(KEY, "${System.currentTimeMillis()}|${if (blocked) 1 else 0}")
-        return blocked
+        if (italian) throw ErrorLoadingException("IP italiano: attiva la VPN")
     }
 
     private fun lookup(): String? =
@@ -32,6 +58,7 @@ object GeoBlock {
         (URL(url).openConnection() as HttpURLConnection).run {
             connectTimeout = 4_000
             readTimeout = 4_000
+            useCaches = false
             inputStream.bufferedReader().use { it.readText() }
         }
     }.getOrNull()

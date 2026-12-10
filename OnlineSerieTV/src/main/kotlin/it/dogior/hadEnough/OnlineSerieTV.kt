@@ -91,6 +91,7 @@ class OnlineSerieTV : MainAPI() {
         )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val cacheKey = "OSV:PAGE:${request.data}"
         val doc = try {
             cachedGet(request.data, cacheKey, OnlineSerieTVCache.CacheProfile.PAGE)
@@ -190,6 +191,7 @@ class OnlineSerieTV : MainAPI() {
 
     // this function gets called when you search for something
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = "$mainUrl/?s=$query"
         val cacheKey = "OSV:SEARCH:$query"
         val page = cachedGet(url, cacheKey, OnlineSerieTVCache.CacheProfile.SEARCH)
@@ -202,6 +204,7 @@ class OnlineSerieTV : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val cacheKey = "OSV:DETAIL:$url"
         val response = cachedGet(url, cacheKey, OnlineSerieTVCache.CacheProfile.DETAIL)
         val dati = response.selectFirst(".headingder")!!
@@ -269,6 +272,7 @@ class OnlineSerieTV : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val links = runCatching { parseJson<List<String>>(data) }.getOrNull() ?: return false
         links.forEach { raw ->
             val link = raw.trim()

@@ -52,6 +52,7 @@ class GuardaSerie : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = if (page == 1) request.data else "${request.data}&page=$page"
         val doc = app.get(url).document
         val items = mutableListOf<SearchResponse>()
@@ -112,6 +113,7 @@ class GuardaSerie : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val doc = app.get("$mainUrl/search?q=${query.replace(" ", "+")}").document
         
         val results = mutableListOf<SearchResponse>()
@@ -147,6 +149,7 @@ class GuardaSerie : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val doc = app.get(url).document
         
         val title = doc.select("h1.front-title, .gs-detail-title").text()
@@ -271,6 +274,7 @@ class GuardaSerie : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         try {
             val episodeData = parseJson<EpisodeData>(data)
             

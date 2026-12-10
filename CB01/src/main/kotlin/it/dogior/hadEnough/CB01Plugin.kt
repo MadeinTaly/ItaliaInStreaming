@@ -7,7 +7,7 @@ import android.content.Context
 @CloudstreamPlugin
 class CB01Plugin: Plugin() {
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
+        it.dogior.hadEnough.GeoBlock.watch(context)
         registerMainAPI(CB01())
     }
 }

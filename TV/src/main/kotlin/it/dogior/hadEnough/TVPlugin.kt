@@ -102,7 +102,7 @@ class TVPlugin : Plugin() {
     )
 
     override fun load(context: Context) {
-        if (it.dogior.hadEnough.GeoBlock.blocked()) return
+        it.dogior.hadEnough.GeoBlock.watch(context)
         val playlistSettings = playlistsToLang.keys.associateWith {
             sharedPref?.getBoolean(it, false) ?: false
         }

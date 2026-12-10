@@ -29,6 +29,7 @@ class AnimeSaturn : MainAPI() {
     )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = if (page == 1) request.data else "${request.data}?page=$page"
         val doc = app.get(url, timeout = timeout).document
         
@@ -136,6 +137,7 @@ class AnimeSaturn : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         Log.d(TAG, "🔍 search() → query: '$query'")
 
         if (query.isBlank()) {
@@ -202,6 +204,7 @@ class AnimeSaturn : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val doc = app.get(url, timeout = timeout).document
         
         val rawTitle = doc.select(".anime-title-as b").text().ifEmpty {
@@ -318,6 +321,7 @@ class AnimeSaturn : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         Log.i(TAG, "🎬 loadLinks chiamato → data=$data")
         AnimeSaturnExtractor().getUrl(data, mainUrl, subtitleCallback, callback)
         Log.i(TAG, "🔚 loadLinks completato")

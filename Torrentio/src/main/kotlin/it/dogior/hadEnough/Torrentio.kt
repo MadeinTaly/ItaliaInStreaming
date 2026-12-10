@@ -84,6 +84,7 @@ class Torrentio(private val sharedPref: SharedPreferences? = null) : TmdbProvide
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val resp = try {
             app.get("${request.data}&page=$page&random=${Random.nextInt()}", timeout = 15000, headers = authHeaders).body.string()
         } catch (e: Exception) {
@@ -100,6 +101,7 @@ class Torrentio(private val sharedPref: SharedPreferences? = null) : TmdbProvide
     }
 
     override suspend fun search(query: String, page: Int): SearchResponseList {
+        it.dogior.hadEnough.GeoBlock.check()
         val response = app.get(
             "$tmdbAPI/search/multi?language=it-IT&query=$query&page=$page&include_adult=true",
             headers = authHeaders
@@ -112,6 +114,7 @@ class Torrentio(private val sharedPref: SharedPreferences? = null) : TmdbProvide
     }
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val data = parseJson<Data>(url)
         val type = if (data.type == "movie") TvType.Movie else TvType.TvSeries
         val append = "alternative_titles,credits,external_ids,keywords,videos,recommendations"
@@ -234,6 +237,7 @@ class Torrentio(private val sharedPref: SharedPreferences? = null) : TmdbProvide
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val show = parseJson<LinkData>(data)
         val id = show.imdbId ?: return false
         val season = show.season

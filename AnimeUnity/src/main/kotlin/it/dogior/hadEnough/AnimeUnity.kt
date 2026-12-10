@@ -134,6 +134,7 @@ class AnimeUnity : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val (cards, hasNext) = try {
             if (request.data == SECTION_LATEST) {
                 latestEpisodes(page)
@@ -185,6 +186,7 @@ class AnimeUnity : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         if (query.isBlank()) return emptyList()
 
         return try {
@@ -255,6 +257,7 @@ class AnimeUnity : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val pageUrl = normalizeUrl(url)
         val props = pageProps(pageUrl)
         val anime = props.anime ?: error("AnimeUnity: scheda anime non trovata")
@@ -335,6 +338,7 @@ class AnimeUnity : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val pageUrl = normalizeUrl(data)
         val parsed = parseVideoUrl(pageUrl) ?: return false
         val (animeId, slug, videoId) = parsed

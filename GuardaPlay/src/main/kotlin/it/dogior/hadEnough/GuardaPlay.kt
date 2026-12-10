@@ -137,6 +137,7 @@ class GuardaPlay : MainAPI() {
     // ---------------------------------------------------------- home/search
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = if (page <= 1) request.data else request.data.trimEnd('/') + "/page/$page/"
         val items = try {
             parseList(getDoc(url))
@@ -148,6 +149,7 @@ class GuardaPlay : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val r = app.get(
             mainUrl,
             params = mapOf("s" to query),
@@ -160,6 +162,7 @@ class GuardaPlay : MainAPI() {
     // ----------------------------------------------------------------- load
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val doc = getDoc(url)
         val art = doc.selectFirst("article.post.single") ?: return null
         val title = art.selectFirst(".entry-title")?.text()?.trim().orEmpty()
@@ -364,6 +367,7 @@ class GuardaPlay : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         var pageUrl = data
         val embeds: List<Embed> = when {
             

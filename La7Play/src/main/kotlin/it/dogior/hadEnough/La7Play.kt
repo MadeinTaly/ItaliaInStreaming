@@ -100,6 +100,7 @@ class La7Play : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         if (request.data == TOP10) {
             return newHomePageResponse(
                 HomePageList(request.name, getTop10(), isHorizontalImages = false),
@@ -112,6 +113,7 @@ class La7Play : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val q = query.trim().lowercase()
         if (q.isBlank()) return emptyList()
         val doc = app.get("$mainUrl/film", headers = headers).document
@@ -151,6 +153,7 @@ class La7Play : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val res = app.get(url, headers = headers)
         val doc = res.document
         val nodes = ldNodes(doc)
@@ -211,6 +214,7 @@ class La7Play : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         val html = app.get(data, headers = headers).text
         val t = html.replace("\\\"", "\"").replace("\\u0026", "&")
 

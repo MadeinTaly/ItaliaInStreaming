@@ -291,6 +291,7 @@ class StreamingCommunity(
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         ensureHeaders()
 
         val hasNext = page < 17
@@ -338,6 +339,7 @@ class StreamingCommunity(
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = "$mainUrl/search"
         val response = app.get(url, params = mapOf("q" to query), interceptor = Cloudflare).text
         blockedCheck(url, response)
@@ -346,6 +348,7 @@ class StreamingCommunity(
     }
 
     override suspend fun search(query: String, page: Int): SearchResponseList {
+        it.dogior.hadEnough.GeoBlock.check()
         val params = mutableMapOf("q" to query)
         if (page > 1) params["page"] = page.toString()
         val response = app.get("$mainUrl/search", params = params, interceptor = Cloudflare).text
@@ -442,6 +445,7 @@ class StreamingCommunity(
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val actualUrl = getActualUrl(url)
         ensureHeaders()
         val response = app.get(actualUrl, headers = headers, interceptor = Cloudflare)
@@ -593,6 +597,7 @@ class StreamingCommunity(
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         Log.d(TAG, "Load Data : $data")
         if (data.isEmpty()) return false
         val loadData = parseJson<LoadData>(data)

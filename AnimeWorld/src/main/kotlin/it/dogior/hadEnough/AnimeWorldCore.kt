@@ -113,6 +113,7 @@ open class AnimeWorldCore(isSplit: Boolean = false) : MainAPI() {
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val pageData: NiceResponse = if (page > 1) {
             request(request.data + "&page=$page&d=1")
         } else {
@@ -201,6 +202,7 @@ open class AnimeWorldCore(isSplit: Boolean = false) : MainAPI() {
     }
 
     override suspend fun quickSearch(query: String): List<SearchResponse>? {
+        it.dogior.hadEnough.GeoBlock.check()
         val document = app.post(
             "$mainUrl/api/search/v2?keyword=${query}",
             referer = mainUrl,
@@ -228,6 +230,7 @@ open class AnimeWorldCore(isSplit: Boolean = false) : MainAPI() {
     }
 
     override suspend fun search(query: String, page: Int): SearchResponseList {
+        it.dogior.hadEnough.GeoBlock.check()
         val pageParam = if (page <= 1) "" else "&page=$page"
         val document = request("$mainUrl/filter?sort=0&keyword=${query.trim()}$pageParam").document
 
@@ -262,6 +265,7 @@ open class AnimeWorldCore(isSplit: Boolean = false) : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val actualUrl = url.replace(Regex("""www\.animeworld\..."""), mainUrl.toHttpUrl().host)
         val document = request(actualUrl).document
 //        Log.d("AnimeWorld:load", "Url: actualUrl")
@@ -362,6 +366,7 @@ open class AnimeWorldCore(isSplit: Boolean = false) : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
 //        Log.d("AnimeWorld:loadLinks", "DATA : $data")
         val d = data.substringAfter("$mainUrl/")
         val epNumber = d.split("¿")[0].toInt()

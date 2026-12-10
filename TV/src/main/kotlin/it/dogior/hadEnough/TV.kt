@@ -33,6 +33,7 @@ class TV(
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         if (urlList.isEmpty()) {
             return newHomePageResponse(
                 listOf(
@@ -65,6 +66,7 @@ class TV(
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val allChannels = urlList.flatMap { getTVChannels(it) }
         val filtered = allChannels.filter { channel ->
             channel.attributes["tvg-id"]?.contains(query, ignoreCase = true) == true ||
@@ -76,6 +78,7 @@ class TV(
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
 
     override suspend fun load(url: String): LoadResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val tvChannelJson = sharedPref?.getString(url, null)
             ?: throw ErrorLoadingException("Error loading channel from cache")
 
@@ -99,6 +102,7 @@ class TV(
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         callback(
             newExtractorLink(
                 this.name,

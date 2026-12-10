@@ -59,6 +59,7 @@ class AltaDefinizioneV2 : MainAPI() {
     )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
+        it.dogior.hadEnough.GeoBlock.check()
         val url = "${request.data}page/$page/"
         val doc = app.get(url).document
         val items = doc.select("#dle-content > .col-lg-3").mapNotNull {
@@ -88,6 +89,7 @@ class AltaDefinizioneV2 : MainAPI() {
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        it.dogior.hadEnough.GeoBlock.check()
         val doc = app.get("$mainUrl/?story=$query&do=search&subaction=search").document
         val container = doc.select("#dle-content > .col-lg-3")
 
@@ -97,6 +99,7 @@ class AltaDefinizioneV2 : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
+        it.dogior.hadEnough.GeoBlock.check()
         val doc = app.get(url).document
         val content = doc.selectFirst("#dle-content") ?: return null
         val title = content.select("h2").text().ifEmpty { "Sconosciuto" }
@@ -176,6 +179,7 @@ class AltaDefinizioneV2 : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit,
     ): Boolean {
+        it.dogior.hadEnough.GeoBlock.check()
         Log.d("Altadefinizione", "Links: $data")
         val links = parseJson<List<String>>(data)
         links.map {
