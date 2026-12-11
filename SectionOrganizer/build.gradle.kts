@@ -7,7 +7,7 @@ version = 6
 cloudstream {
     description = "Organizza homepage tra vari plugin"
     authors = listOf("RowdyRushya, Phisher98, DieGon") 
-    status = 3
+    status = 1
     tvTypes = listOf("All")
     requiresResources = true
     iconUrl = "https://raw.githubusercontent.com/DieGon7771/ItaliaInStreaming/master/SectionOrganizer/SectionOrganizer_icon.png"
