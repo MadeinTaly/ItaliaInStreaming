@@ -1,6 +1,7 @@
 package it.dogior.hadEnough
 
 import android.util.Base64
+import android.util.Log
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.LoadResponse.Companion.addScore
 import com.lagradost.cloudstream3.utils.ExtractorLink
@@ -58,8 +59,10 @@ class AltaDefinizione : MainAPI() {
 
     override suspend fun search(query: String): List<SearchResponse> {
         it.dogior.hadEnough.GeoBlock.check()
-        return app.get("$mainUrl/cerca", params = mapOf("q" to query)).document
-            .select("a.cv").mapNotNull { it.toSearchResponse() }
+        val res = app.get("$mainUrl/cerca", params = mapOf("q" to query))
+        val items = res.document.select("a.cv").mapNotNull { it.toSearchResponse() }
+        Log.d(DEBUG_TAG, "AltaDefinizione search '$query': HTTP ${res.code}, ${items.size} risultati")
+        return items
     }
 
     override suspend fun load(url: String): LoadResponse? {
@@ -136,7 +139,10 @@ class AltaDefinizione : MainAPI() {
             val bytes = Base64.decode(m.groupValues[2], Base64.DEFAULT)
             val js = String(CharArray(bytes.size) { i -> ((bytes[i].toInt() and 0xff) xor key[i % key.length].code).toChar() })
             SRC_RE.find(js)?.groupValues?.get(1)?.replace("\\/", "/")
-        } ?: return false
+        } ?: run {
+            Log.d(DEBUG_TAG, "AltaDefinizione loadLinks: m3u8 non trovato in $data")
+            return false
+        }
 
         callback(newExtractorLink("VidXgo", "AltaDefinizione", src, ExtractorLinkType.M3U8) {
             referer = "$host/"

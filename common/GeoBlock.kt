@@ -5,6 +5,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.util.Log
 import com.lagradost.cloudstream3.ErrorLoadingException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -45,8 +46,12 @@ object GeoBlock {
                 ?: throw ErrorLoadingException("Impossibile verificare il paese dell'IP, riprova")
             italian = country == "IT"
             checkedAt = now
+            Log.d(DEBUG_TAG, "GeoBlock: paese=$country")
         }
-        if (italian) throw ErrorLoadingException("IP italiano: attiva la VPN")
+        if (italian) {
+            Log.d(DEBUG_TAG, "GeoBlock: richiesta bloccata, IP italiano")
+            throw ErrorLoadingException("IP italiano: attiva la VPN")
+        }
     }
 
     private fun lookup(): String? =
